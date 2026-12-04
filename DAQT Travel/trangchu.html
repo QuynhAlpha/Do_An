@@ -26,7 +26,6 @@
     <section class="hero">
         <video class="hero-video" autoplay muted loop playsinline poster="images/banner.jpg">
             <source src="images/hero.mp4" type="video/mp4">
-            <source src="images/hero.webm" type="video/webm">
         </video>
         <div class="hero-overlay"></div>
         <div class="hero-content">
@@ -52,10 +51,6 @@
                 <i class="bi bi-buildings-fill icon" aria-hidden="true"></i>
                 VÉ MÁY BAY + KHÁCH SẠN
             </button>
-            <button class="tab" type="button" role="tab" aria-selected="false">
-                <i class="bi bi-ticket-perforated-fill icon" aria-hidden="true"></i>
-                VÉ TRẢI NGHIỆM
-            </button>
         </div>
         <div class="search-panel service-panel" data-service-panel="tour">
             <div class="search-fields">
@@ -65,7 +60,7 @@
                         <span class="field-title">Điểm khởi hành</span>
                         <input type="text" id="departure" value="Tất cả" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="departureSuggestions" autocomplete="off">
                     </label>
-                    <button class="clear-btn" type="button" aria-label="Xóa điểm khởi hành" onclick="clearDeparture()"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                    <button class="clear-btn" type="button" aria-label="Xóa điểm khởi hành"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                     <div class="suggestion-list" id="departureSuggestions" role="listbox" aria-label="Gợi ý điểm khởi hành"></div>
                 </div>
                 <div class="field autocomplete-field">
@@ -84,7 +79,7 @@
                     </label>
                 </div>
             </div>
-            <button class="search-btn" type="button" onclick="searchTour()">
+            <button class="search-btn" type="button">
                 <i class="bi bi-search" aria-hidden="true"></i>
                 Tìm kiếm
             </button>
@@ -367,7 +362,7 @@
                 <h2 id="featuredToursTitle">Các Tour Du Lịch Nổi Bật</h2>
                 <p>Khám phá những hành trình được yêu thích trên khắp Việt Nam</p>
             </div>
-            <a class="tour-more-link" href="dattour.html">Xem thêm <span aria-hidden="true">→</span></a>
+            <a class="tour-more-link" href="tatca-tour.html">Xem thêm <span aria-hidden="true">→</span></a>
         </div>
         <div class="tour-filters" role="group" aria-label="Lọc tour theo khu vực">
             <button class="tour-filter active" type="button" data-region="all" aria-pressed="true">Tất cả</button>
@@ -378,133 +373,187 @@
         </div>
         <div class="tour-carousel">
             <button type="button" class="carousel-btn prev" aria-label="Tour trước"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-
-          <div class="tour-grid" id="tourGrid">
-            <article class="tour-card" data-region="mien-trung">
-                <div class="tour-media">
-                    <img src="images/nghean.jpg" alt="Nghệ An" class="tour-img">
-                    <span class="tour-badge">Miền Trung</span>
-                    <button class="tour-quick-view" type="button" aria-label="Xem nhanh tour Nghệ An"><i class="bi bi-eye" aria-hidden="true"></i> Xem nhanh</button>
-                </div>
-                <div class="tour-content">
-                    <h3><a class="tour-title" href="details/nghean.html">Nghệ An - Về Miền Quê Bác</a></h3>
-                    <p class="tour-description">Thăm quê hương Chủ tịch Hồ Chí Minh, tắm biển Cửa Lò trong xanh và thưởng thức đặc sản xứ Nghệ.</p>
-                    <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Nghệ An</span><span>Tour trọn gói</span></div>
-                    <div class="tour-card-footer">
-                        <div class="tour-price"><small>Giá từ</small><strong>1.800.000₫</strong></div>
-                        <a class="tour-details-link" href="details/nghean.html">Xem chi tiết</a>
+            <div class="tour-grid" id="tourGrid">
+                <article class="tour-card" data-region="mien-trung">
+                    <div class="tour-media">
+                        <img src="images/nghean.jpg" alt="Nghệ An" class="tour-img">
+                        <span class="tour-badge">Miền Trung</span>
                     </div>
-                </div>
-            </article>
-
-            <article class="tour-card" data-region="tay-nguyen">
-                <div class="tour-media">
-                    <img src="images/dalat.webp" alt="Đà Lạt" class="tour-img">
-                    <span class="tour-badge">Tây Nguyên</span>
-                    <button class="tour-quick-view" type="button" aria-label="Xem nhanh tour Đà Lạt"><i class="bi bi-eye" aria-hidden="true"></i> Xem nhanh</button>
-                </div>
-                <div class="tour-content">
-                    <h3><a class="tour-title" href="details/dalat.html">Đà Lạt - Thành Phố Ngàn Hoa</a></h3>
-                    <p class="tour-description">Tận hưởng không khí se lạnh, check-in đồi thông thơ mộng và các quán cà phê view ngắm mây.</p>
-                    <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Đà Lạt</span><span>Tour trọn gói</span></div>
-                    <div class="tour-card-footer">
-                        <div class="tour-price"><small>Giá từ</small><strong>2.900.000₫</strong></div>
-                        <a class="tour-details-link" href="details/dalat.html">Xem chi tiết</a>
+                    <div class="tour-content">
+                        <h3><a class="tour-title" href="details/nghean.html">Nghệ An - Về Miền Quê Bác</a></h3>
+                        <p class="tour-description">Thăm quê hương Chủ tịch Hồ Chí Minh, tắm biển Cửa Lò trong xanh và thưởng thức đặc sản xứ Nghệ.</p>
+                        <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Nghệ An</span><span>Tour trọn gói</span></div>
+                        <div class="tour-card-footer">
+                            <div class="tour-price"><small>Giá từ</small><strong>1.800.000₫</strong></div>
+                            <a class="tour-details-link" href="details/nghean.html">Xem chi tiết</a>
+                        </div>
                     </div>
-                </div>
-            </article>
-
-            <article class="tour-card" data-region="mien-bac">
-                <div class="tour-media">
-                    <img src="images/hagiang.jpg" alt="Hà Giang" class="tour-img">
-                    <span class="tour-badge">Miền Bắc</span>
-                    <button class="tour-quick-view" type="button" aria-label="Xem nhanh tour Hà Giang"><i class="bi bi-eye" aria-hidden="true"></i> Xem nhanh</button>
-                </div>
-                <div class="tour-content">
-                    <h3><a class="tour-title" href="details/hagiang.html">Hà Giang - Mùa Hoa Tam Giác Mạch</a></h3>
-                    <p class="tour-description">Khám phá cao nguyên đá Đồng Văn hùng vĩ và văn hóa bản địa đặc sắc vùng cao.</p>
-                    <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Hà Giang</span><span>Tour trọn gói</span></div>
-                    <div class="tour-card-footer">
-                        <div class="tour-price"><small>Giá từ</small><strong>2.500.000₫</strong></div>
-                        <a class="tour-details-link" href="details/hagiang.html">Xem chi tiết</a>
+                </article>
+                <article class="tour-card" data-region="tay-nguyen">
+                    <div class="tour-media">
+                        <img src="images/dalat.webp" alt="Đà Lạt" class="tour-img">
+                        <span class="tour-badge">Tây Nguyên</span>
                     </div>
-                </div>
-            </article>
-
-            <article class="tour-card" data-region="mien-trung">
-                <div class="tour-media">
-                    <img src="images/danang.jpg" alt="Đà Nẵng - Hội An" class="tour-img">
-                    <span class="tour-badge">Miền Trung</span>
-                    <button class="tour-quick-view" type="button" aria-label="Xem nhanh tour Đà Nẵng - Hội An"><i class="bi bi-eye" aria-hidden="true"></i> Xem nhanh</button>
-                </div>
-                <div class="tour-content">
-                    <h3><a class="tour-title" href="details/danang.html">Đà Nẵng - Hội An</a></h3>
-                    <p class="tour-description">Tận hưởng thành phố đáng sống nhất Việt Nam và phố cổ lung linh đèn lồng về đêm.</p>
-                    <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Đà Nẵng</span><span>Tour trọn gói</span></div>
-                    <div class="tour-card-footer">
-                        <div class="tour-price"><small>Giá từ</small><strong>3.200.000₫</strong></div>
-                        <a class="tour-details-link" href="details/danang.html">Xem chi tiết</a>
+                    <div class="tour-content">
+                        <h3><a class="tour-title" href="details/dalat.html">Đà Lạt - Thành Phố Ngàn Hoa</a></h3>
+                        <p class="tour-description">Tận hưởng không khí se lạnh, check-in đồi thông thơ mộng và các quán cà phê view ngắm mây.</p>
+                        <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Đà Lạt</span><span>Tour trọn gói</span></div>
+                        <div class="tour-card-footer">
+                            <div class="tour-price"><small>Giá từ</small><strong>2.900.000₫</strong></div>
+                            <a class="tour-details-link" href="details/dalat.html">Xem chi tiết</a>
+                        </div>
                     </div>
-                </div>
-            </article>
-
-            <article class="tour-card" data-region="mien-nam">
-                <div class="tour-media">
-                    <img src="images/phuquoc.jpg" alt="Phú Quốc" class="tour-img">
-                    <span class="tour-badge">Miền Nam</span>
-                    <button class="tour-quick-view" type="button" aria-label="Xem nhanh tour Phú Quốc"><i class="bi bi-eye" aria-hidden="true"></i> Xem nhanh</button>
-                </div>
-                <div class="tour-content">
-                    <h3><a class="tour-title" href="details/phuquoc.html">Phú Quốc - Đảo Ngọc Thiên Đường</a></h3>
-                    <p class="tour-description">Nghỉ dưỡng biển xanh cát trắng, nắng vàng và thưởng thức hải sản tươi ngon.</p>
-                    <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Phú Quốc</span><span>Tour trọn gói</span></div>
-                    <div class="tour-card-footer">
-                        <div class="tour-price"><small>Giá từ</small><strong>4.500.000₫</strong></div>
-                        <a class="tour-details-link" href="details/phuquoc.html">Xem chi tiết</a>
+                </article>
+                <article class="tour-card" data-region="mien-bac">
+                    <div class="tour-media">
+                        <img src="images/hagiang.jpg" alt="Hà Giang" class="tour-img">
+                        <span class="tour-badge">Miền Bắc</span>
                     </div>
-                </div>
-            </article>
-
-            <article class="tour-card" data-region="mien-nam">
-                <div class="tour-media">
-                    <img src="images/cuchi.jpg" alt="Địa đạo Củ Chi" class="tour-img">
-                    <span class="tour-badge">Miền Nam</span>
-                    <button class="tour-quick-view" type="button" aria-label="Xem nhanh tour Củ Chi"><i class="bi bi-eye" aria-hidden="true"></i> Xem nhanh</button>
-                </div>
-                <div class="tour-content">
-                    <h3><a class="tour-title" href="details/cuchi.html">TP.HCM - Địa đạo Củ Chi</a></h3>
-                    <p class="tour-description">Khám phá hệ thống hầm ngầm lịch sử và tìm hiểu về tinh thần kiên cường của vùng đất thép.</p>
-                    <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> TP. Hồ Chí Minh</span><span>Tour trọn gói</span></div>
-                    <div class="tour-card-footer">
-                        <div class="tour-price"><small>Giá từ</small><strong>1.200.000₫</strong></div>
-                        <a class="tour-details-link" href="details/cuchi.html">Xem chi tiết</a>
+                    <div class="tour-content">
+                        <h3><a class="tour-title" href="details/hagiang.html">Hà Giang - Mùa Hoa Tam Giác Mạch</a></h3>
+                        <p class="tour-description">Khám phá cao nguyên đá Đồng Văn hùng vĩ và văn hóa bản địa đặc sắc vùng cao.</p>
+                        <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Hà Giang</span><span>Tour trọn gói</span></div>
+                        <div class="tour-card-footer">
+                            <div class="tour-price"><small>Giá từ</small><strong>2.500.000₫</strong></div>
+                            <a class="tour-details-link" href="details/hagiang.html">Xem chi tiết</a>
+                        </div>
                     </div>
-                </div>
-            </article>
+                </article>
+                <article class="tour-card" data-region="mien-trung">
+                    <div class="tour-media">
+                        <img src="images/danang.jpg" alt="Đà Nẵng - Hội An" class="tour-img">
+                        <span class="tour-badge">Miền Trung</span>
+                    </div>
+                    <div class="tour-content">
+                        <h3><a class="tour-title" href="details/danang.html">Đà Nẵng - Hội An</a></h3>
+                        <p class="tour-description">Tận hưởng thành phố đáng sống nhất Việt Nam và phố cổ lung linh đèn lồng về đêm.</p>
+                        <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Đà Nẵng</span><span>Tour trọn gói</span></div>
+                        <div class="tour-card-footer">
+                            <div class="tour-price"><small>Giá từ</small><strong>3.200.000₫</strong></div>
+                            <a class="tour-details-link" href="details/danang.html">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="tour-card" data-region="mien-nam">
+                    <div class="tour-media">
+                        <img src="images/phuquoc.jpg" alt="Phú Quốc" class="tour-img">
+                        <span class="tour-badge">Miền Nam</span>
+                    </div>
+                    <div class="tour-content">
+                        <h3><a class="tour-title" href="details/phuquoc.html">Phú Quốc - Đảo Ngọc Thiên Đường</a></h3>
+                        <p class="tour-description">Nghỉ dưỡng biển xanh cát trắng, nắng vàng và thưởng thức hải sản tươi ngon.</p>
+                        <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> Phú Quốc</span><span>Tour trọn gói</span></div>
+                        <div class="tour-card-footer">
+                            <div class="tour-price"><small>Giá từ</small><strong>4.500.000₫</strong></div>
+                            <a class="tour-details-link" href="details/phuquoc.html">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="tour-card" data-region="mien-nam">
+                    <div class="tour-media">
+                        <img src="images/cuchi.jpg" alt="Địa đạo Củ Chi" class="tour-img">
+                        <span class="tour-badge">Miền Nam</span>
+                    </div>
+                    <div class="tour-content">
+                        <h3><a class="tour-title" href="details/cuchi.html">TP.HCM - Địa đạo Củ Chi</a></h3>
+                        <p class="tour-description">Khám phá hệ thống hầm ngầm lịch sử và tìm hiểu về tinh thần kiên cường của vùng đất thép.</p>
+                        <div class="tour-meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> TP. Hồ Chí Minh</span><span>Tour trọn gói</span></div>
+                        <div class="tour-card-footer">
+                            <div class="tour-price"><small>Giá từ</small><strong>1.200.000₫</strong></div>
+                            <a class="tour-details-link" href="details/cuchi.html">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <button type="button" class="carousel-btn next" aria-label="Tour tiếp theo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         </div>
-        <button type="button" class="carousel-btn next" aria-label="Tour tiếp theo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+    </section>
+    <section class="travel-benefits" aria-label="Lợi ích khi đặt tour cùng DAQT Travel">
+        <div class="benefit-item">
+            <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 55C19 45 8 35 8 23c0-8 6-14 14-14 5 0 9 2 12 7 3-5 7-7 12-7 8 0 14 6 14 14 0 12-11 22-28 32Z"/>
+                <path d="M18 31h11l6-9 8 17 5-8h7"/>
+            </svg>
+            <h3>Dịch vụ chất lượng</h3>
+            <p>Tour đáp ứng mọi nhu cầu</p>
+        </div>
+        <div class="benefit-item">
+            <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="24"/>
+                <path d="M39 21c-2-3-5-4-9-4-5 0-9 3-9 7 0 10 18 5 18 15 0 5-5 8-10 8-5 0-9-2-12-6M32 12v40"/>
+            </svg>
+            <h3>Giá cả hợp lý</h3>
+            <p>Giá cạnh tranh, dịch vụ hoàn hảo</p>
+        </div>
+        <div class="benefit-item">
+            <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="20" r="8"/>
+                <circle cx="14" cy="24" r="6"/>
+                <circle cx="50" cy="24" r="6"/>
+                <path d="M19 51v-6c0-8 6-13 13-13s13 5 13 13v6H19Z"/>
+                <path d="M3 46v-4c0-6 4-10 10-10 3 0 5 1 7 3M61 46v-4c0-6-4-10-10-10-3 0-5 1-7 3"/>
+            </svg>
+            <h3>HDV chuyên nghiệp</h3>
+            <p>Tận tâm - Kinh nghiệm - Nhiệt tình</p>
+        </div>
+        <div class="benefit-item">
+            <svg class="benefit-icon" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 6 52 14v14c0 14-8 24-20 30-12-6-20-16-20-30V14l20-8Z"/>
+                <path d="m20 32 8 8 16-18"/>
+            </svg>
+            <h3>An toàn &amp; Hạnh phúc</h3>
+            <p>Chuyến đi an toàn, vui vẻ</p>
         </div>
     </section>
     <section class="featured-combo" aria-labelledby="comboTitle">
         <h2 class="section-title" id="comboTitle">Combo Tốt Nhất Hôm Nay</h2>
         <a href="details/combosapa.html" class="combo-banner">
             <img src="images/sapa.png" alt="Combo Tốt Nhất Hôm Nay">
+            <span class="combo-discount">Combo tiết kiệm tới 30%</span>
+            <span class="combo-name">2N1Đ: Cát Cát, Moana &amp; Fansipan</span>
+            <span class="combo-price-box">
+                <span class="combo-price-label">Giá chỉ từ:</span>
+                <strong>2.653.000₫</strong>
+                <small>Xem ngay</small>
+            </span>
         </a>
     </section>
-    <dialog class="tour-dialog" id="tourQuickView">
-        <button class="tour-dialog-close" type="button" aria-label="Đóng xem nhanh">
-            <i class="bi bi-x-lg" aria-hidden="true"></i>
-        </button>
-        <img class="tour-dialog-image" src="" alt="">
-        <div class="tour-dialog-content">
-            <span class="tour-dialog-region"></span>
-            <h2 class="tour-dialog-title"></h2>
-            <p class="tour-dialog-description"></p>
-            <strong class="tour-dialog-price"></strong>
-            <a class="tour-dialog-link" href="#">Xem chi tiết tour</a>
+    <section class="real-gallery" aria-labelledby="realGalleryTitle">
+        <div class="real-gallery-heading">
+            <h2 id="realGalleryTitle">HÌNH ẢNH THỰC TẾ</h2>
+            <a href="tatca-tour.html" class="real-gallery-more">Xem thêm</a>
         </div>
-    </dialog>
-
+        <div class="real-gallery-grid">
+            <a class="real-gallery-item real-gallery-featured" href="details/nghean.html">
+                <img src="images/nghean1.webp" alt="Quảng trường Hồ Chí Minh, Nghệ An">
+                <span>Nghệ An</span>
+            </a>
+            <a class="real-gallery-item" href="details/danang.html">
+                <img src="images/danang2.jpg" alt="Cầu Vàng, Đà Nẵng">
+                <span>Đà Nẵng</span>
+            </a>
+            <a class="real-gallery-item" href="details/cuchi.html">
+                <img src="images/cuchi1.jpg" alt="Khu di tích Địa đạo Củ Chi">
+                <span>Địa đạo Củ Chi</span>
+            </a>
+            <a class="real-gallery-item" href="details/hagiang.html">
+                <img src="images/hagiang2.jpg" alt="Mùa hoa tam giác mạch ở Hà Giang">
+                <span>Hà Giang</span>
+            </a>
+            <a class="real-gallery-item" href="details/dalat.html">
+                <img src="images/dalat2.png" alt="Cảnh hồ và rừng thông Đà Lạt">
+                <span>Đà Lạt</span>
+            </a>
+            <a class="real-gallery-item" href="details/phuquoc.html">
+                <img src="images/phuquoc2.jpg" alt="Bãi biển Phú Quốc">
+                <span>Phú Quốc</span>
+            </a>
+            <a class="real-gallery-item" href="details/combosapa.html">
+                <img src="images/sapa1.webp" alt="Đỉnh Fansipan lúc hoàng hôn">
+                <span>Sa Pa</span>
+            </a>
+        </div>
+    </section>
 <div data-site-footer></div>
     <script src="js/trangchu.js" defer></script>
     <script src="js/footer-loader.js"></script>

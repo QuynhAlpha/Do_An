@@ -158,10 +158,13 @@
         }
         .service-panel[hidden],
         .return-date-field[hidden],
-        .passenger-options[hidden] {
+        .passenger-options[hidden],
+        .hotel-guest-options[hidden] {
             display: none;
         }
-        .flight-panel {
+        .flight-panel,
+        .hotel-panel,
+        .flight-hotel-panel {
             flex-direction: column;
             align-items: stretch;
             gap: 12px;
@@ -208,14 +211,15 @@
             margin: 0;
             accent-color: #0756c7;
         }
-        .passenger-picker {
+        .passenger-picker,
+        .hotel-guest-picker {
             position: relative;
             z-index: 15;
         }
-        .passenger-toggle {
+        .passenger-toggle,
+        .hotel-guest-toggle {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
             padding: 4px 8px;
             border: 0;
             border-radius: 10px;
@@ -226,29 +230,40 @@
             cursor: pointer;
             transition: background-color 0.18s ease, color 0.18s ease;
         }
+        .passenger-toggle {
+            gap: 8px;
+        }
+        .hotel-guest-toggle {
+            gap: 9px;
+        }
         .passenger-toggle:hover,
-        .passenger-toggle[aria-expanded="true"] {
+        .passenger-toggle[aria-expanded="true"],
+        .hotel-guest-toggle:hover,
+        .hotel-guest-toggle[aria-expanded="true"] {
             background: #eff6ff;
             color: #0756c7;
         }
-        .passenger-toggle > span {
+        .passenger-toggle > span,
+        .hotel-guest-toggle > span {
             display: inline-flex;
             align-items: center;
             gap: 3px;
             color: #0756c7;
             white-space: nowrap;
         }
-        .passenger-chevron {
+        .passenger-chevron,
+        .hotel-guest-chevron {
             margin-left: 2px;
             transition: transform 0.18s ease;
         }
-        .passenger-toggle[aria-expanded="true"] .passenger-chevron {
+        .passenger-toggle[aria-expanded="true"] .passenger-chevron,
+        .hotel-guest-toggle[aria-expanded="true"] .hotel-guest-chevron {
             transform: rotate(180deg);
         }
-        .passenger-options {
+        .passenger-options,
+        .hotel-guest-options {
             position: absolute;
             top: calc(100% + 10px);
-            right: 0;
             z-index: 30;
             width: 280px;
             padding: 8px 14px;
@@ -257,7 +272,14 @@
             background: #ffffff;
             box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
         }
-        .passenger-row {
+        .passenger-options {
+            right: 0;
+        }
+        .hotel-guest-options {
+            left: 0;
+        }
+        .passenger-row,
+        .hotel-guest-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -266,21 +288,25 @@
             color: #1f2937;
             font-size: 14px;
         }
-        .passenger-row + .passenger-row {
+        .passenger-row + .passenger-row,
+        .hotel-guest-row + .hotel-guest-row {
             border-top: 1px solid #eef0f3;
         }
-        .passenger-row small {
+        .passenger-row small,
+        .hotel-guest-row small {
             display: block;
             margin-top: 2px;
             color: #8b929c;
             font-size: 11px;
         }
-        .passenger-stepper {
+        .passenger-stepper,
+        .hotel-guest-stepper {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .passenger-stepper button {
+        .passenger-stepper button,
+        .hotel-guest-stepper button {
             display: grid;
             place-items: center;
             width: 28px;
@@ -294,21 +320,26 @@
             cursor: pointer;
             transition: background-color 0.16s ease, transform 0.16s ease;
         }
-        .passenger-stepper button:hover {
+        .passenger-stepper button:hover,
+        .hotel-guest-stepper button:hover {
             background: #eff6ff;
         }
-        .passenger-stepper button:active {
+        .passenger-stepper button:active,
+        .hotel-guest-stepper button:active {
             transform: scale(0.92);
         }
-        .passenger-stepper button:disabled {
+        .passenger-stepper button:disabled,
+        .hotel-guest-stepper button:disabled {
             border-color: #e5e7eb;
             color: #b7bec8;
             cursor: not-allowed;
         }
-        .passenger-stepper button:disabled:hover {
+        .passenger-stepper button:disabled:hover,
+        .hotel-guest-stepper button:disabled:hover {
             background: #ffffff;
         }
-        .passenger-stepper span {
+        .passenger-stepper span,
+        .hotel-guest-stepper > span {
             min-width: 14px;
             text-align: center;
             font-weight: 600;
@@ -382,133 +413,23 @@
             min-height: 66px;
             border-radius: 999px;
         }
-        .flight-search-message {
+        .flight-search-message,
+        .hotel-search-message,
+        .combo-search-message {
             min-height: 0;
             margin: -4px 4px 0;
             color: #b42318;
             font-size: 12px;
         }
-        .flight-search-message:empty {
+        .flight-search-message:empty,
+        .hotel-search-message:empty,
+        .combo-search-message:empty {
             display: none;
-        }
-        .hotel-panel {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-            padding: 12px 18px 16px;
         }
         .hotel-controls {
             display: flex;
             align-items: center;
             min-height: 28px;
-        }
-        .hotel-guest-picker {
-            position: relative;
-            z-index: 15;
-        }
-        .hotel-guest-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 4px 8px;
-            border: 0;
-            border-radius: 10px;
-            background: transparent;
-            color: #1f2937;
-            font: inherit;
-            font-size: 14px;
-            cursor: pointer;
-            transition: background-color 0.18s ease, color 0.18s ease;
-        }
-        .hotel-guest-toggle:hover,
-        .hotel-guest-toggle[aria-expanded="true"] {
-            background: #eff6ff;
-            color: #0756c7;
-        }
-        .hotel-guest-toggle > span {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            color: #0756c7;
-            white-space: nowrap;
-        }
-        .hotel-guest-chevron {
-            margin-left: 2px;
-            transition: transform 0.18s ease;
-        }
-        .hotel-guest-toggle[aria-expanded="true"] .hotel-guest-chevron {
-            transform: rotate(180deg);
-        }
-        .hotel-guest-options {
-            position: absolute;
-            top: calc(100% + 10px);
-            left: 0;
-            z-index: 30;
-            width: 280px;
-            padding: 8px 14px;
-            border: 1px solid #e5e7eb;
-            border-radius: 16px;
-            background: #ffffff;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
-        }
-        .hotel-guest-options[hidden] {
-            display: none;
-        }
-        .hotel-guest-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 0;
-            color: #1f2937;
-            font-size: 14px;
-        }
-        .hotel-guest-row + .hotel-guest-row {
-            border-top: 1px solid #eef0f3;
-        }
-        .hotel-guest-row small {
-            display: block;
-            margin-top: 2px;
-            color: #8b929c;
-            font-size: 11px;
-        }
-        .hotel-guest-stepper {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .hotel-guest-stepper button {
-            display: grid;
-            place-items: center;
-            width: 28px;
-            height: 28px;
-            border: 1px solid #cbd5e1;
-            border-radius: 50%;
-            background: #ffffff;
-            color: #0756c7;
-            font-size: 18px;
-            line-height: 1;
-            cursor: pointer;
-            transition: background-color 0.16s ease, transform 0.16s ease;
-        }
-        .hotel-guest-stepper button:hover {
-            background: #eff6ff;
-        }
-        .hotel-guest-stepper button:active {
-            transform: scale(0.92);
-        }
-        .hotel-guest-stepper button:disabled {
-            border-color: #e5e7eb;
-            color: #b7bec8;
-            cursor: not-allowed;
-        }
-        .hotel-guest-stepper button:disabled:hover {
-            background: #ffffff;
-        }
-        .hotel-guest-stepper > span {
-            min-width: 14px;
-            text-align: center;
-            font-weight: 600;
         }
         .hotel-fields {
             display: grid;
@@ -557,21 +478,6 @@
         .hotel-search-btn {
             min-height: 70px;
             border-radius: 999px;
-        }
-        .hotel-search-message {
-            min-height: 0;
-            margin: -4px 4px 0;
-            color: #b42318;
-            font-size: 12px;
-        }
-        .hotel-search-message:empty {
-            display: none;
-        }
-        .flight-hotel-panel {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-            padding: 12px 18px 16px;
         }
         .combo-guest-toggle {
             gap: 8px;
@@ -627,15 +533,6 @@
             width: 100%;
             min-height: 72px;
             border-radius: 999px;
-        }
-        .combo-search-message {
-            min-height: 0;
-            margin: -4px 4px 0;
-            color: #b42318;
-            font-size: 12px;
-        }
-        .combo-search-message:empty {
-            display: none;
         }
         .search-fields {
             display: grid;
@@ -859,77 +756,26 @@
         .hero p {
             font-size: 18px;
             opacity: 0.9;}
-        .container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;}
         .section-title {
             font-size: 26px;
             margin-bottom: 25px;
             color: #1f2937;
             border-left: 5px solid #0d9488;
             padding-left: 10px;}
-        .tour-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-        .tour-card {
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-        .tour-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        }
-        .tour-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-        .tour-content {
-            padding: 20px;
-        }
-        .tour-content h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: #1f2937;
-        }
-        .tour-content p {
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 15px;
-        }
-        .price {
-            font-size: 18px;
-            font-weight: bold;
-            color: #e11d48; 
-        }
-
         .tour-carousel {
-  position: relative;}
-
-.tour-grid {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding: 6px 2px 14px;
-}
-
-.tour-grid::-webkit-scrollbar {
-  display: none;}
-
-.tour-card {
-  flex: 0 0 calc((100% - 60px) / 4);
-  min-width: calc((100% - 60px) / 4);}
+            position: relative;
+        }
+        .tour-grid {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 6px 2px 12px;
+        }
+        .tour-grid::-webkit-scrollbar {
+            display: none;
+        }
 
 .carousel-btn {
   position: absolute;
@@ -1071,15 +917,6 @@
   box-shadow: 0 4px 10px rgba(23, 23, 23, 0.18);
 }
 
-.featured-tours .tour-carousel {
-  position: relative;
-}
-
-.featured-tours .tour-grid {
-  gap: 16px;
-  padding: 6px 2px 12px;
-}
-
 .featured-tours .tour-card {
   display: flex;
   flex-direction: column;
@@ -1144,31 +981,6 @@
   color: #087443;
   font-size: 11px;
   font-weight: 700;
-}
-
-.tour-quick-view {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 11px;
-  border: 0;
-  border-radius: 9px;
-  background: rgba(15, 23, 42, 0.82);
-  color: #ffffff;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.tour-quick-view:hover {
-  background: #0756c7;
-  transform: translateY(-2px);
 }
 
 .featured-tours .tour-content {
@@ -1291,9 +1103,55 @@
   color: #ffffff;
 }
 
+.travel-benefits {
+  width: calc(100% - 32px);
+  max-width: 1280px;
+  min-height: 250px;
+  margin: 36px auto;
+  padding: 48px 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  border-radius: 8px;
+  background: #1d45a4;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(29, 69, 164, 0.12);
+}
+
+.benefit-item {
+  min-width: 0;
+  padding: 0 18px;
+  text-align: center;
+}
+
+.benefit-icon {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 18px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.benefit-item h3 {
+  margin: 0 0 7px;
+  color: #ffffff;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.benefit-item p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 .featured-combo {
-  width: calc(100% - 40px);
-  max-width: 1100px;
+  width: calc(100% - 32px);
+  max-width: 1280px;
   margin: 36px auto;
 }
 
@@ -1301,93 +1159,15 @@
   border-left-color: #0d9488;
 }
 
-.tour-dialog {
-  position: fixed;
-  width: min(720px, calc(100% - 32px));
-  max-width: 720px;
-  max-height: calc(100% - 32px);
-  padding: 0;
-  overflow: auto;
-  border: 0;
-  border-radius: 20px;
-  background: #ffffff;
-  color: #1d2939;
-  box-shadow: 0 24px 70px rgba(16, 24, 40, 0.32);
-}
-
-.tour-dialog::backdrop {
-  background: rgba(16, 24, 40, 0.62);
-  backdrop-filter: blur(3px);
-}
-
-.tour-dialog-image {
-  display: block;
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-}
-
-.tour-dialog-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(16, 24, 40, 0.72);
-  color: #ffffff;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.tour-dialog-content {
-  display: grid;
-  gap: 10px;
-  padding: 22px;
-}
-
-.tour-dialog-region {
-  color: #087443;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.tour-dialog-title {
-  margin: 0;
-  font-size: 24px;
-}
-
-.tour-dialog-description {
-  margin: 0;
-  color: #667085;
-  line-height: 1.6;
-}
-
-.tour-dialog-price {
-  color: #0756c7;
-  font-size: 20px;
-}
-
-.tour-dialog-link {
-  justify-self: start;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: #0756c7;
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
 @media (max-width: 900px) {
-  .tour-card {
-    flex: 0 0 calc((100% - 20px) / 2);
-    min-width: calc((100% - 20px) / 2);}
   .featured-tours .tour-card {
     flex-basis: calc((100% - 16px) / 2);
     min-width: calc((100% - 16px) / 2);
+  }
+
+  .travel-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px 12px;
   }
   .search-panel {
     flex-direction: column;
@@ -1420,13 +1200,17 @@
 }
 
 @media (max-width: 560px) {
-  .tour-card {
-    flex: 0 0 100%;
-    min-width: 100%; }
   .featured-tours {
     width: calc(100% - 20px);
     padding: 20px 12px 16px;
     border-radius: 18px;
+  }
+
+  .travel-benefits {
+    width: calc(100% - 20px);
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding: 42px 20px;
   }
   .tour-heading {
     align-items: flex-start;
@@ -1454,12 +1238,6 @@
   .tour-media {
     height: 200px;
     flex-basis: 200px;
-  }
-  .tour-dialog-image {
-    height: 210px;
-  }
-  .tour-dialog-content {
-    padding: 18px;
   }
   .search {
     width: calc(100% - 20px);
@@ -1574,16 +1352,16 @@
   .tour-filter,
   .featured-tours .tour-card,
   .featured-tours .tour-img,
-  .tour-quick-view,
   .tour-details-link {
     transition: none;
   }
 }
 
-.combo-section {margin-top: 40px;}
 .combo-banner {
+  position: relative;
   display: block;
   width: 100%;
+  min-height: 440px;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -1594,5 +1372,224 @@
 .combo-banner img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover;}
+  height: 440px;
+  object-fit: cover;
+}
+
+.combo-discount,
+.combo-name,
+.combo-price-box {
+  position: absolute;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.combo-discount {
+  top: 32%;
+  right: 4%;
+  padding: 11px 18px;
+  border-radius: 7px;
+  background: #ed1c24;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+}
+
+.combo-name {
+  left: 50%;
+  bottom: 18%;
+  width: 100%;
+  transform: translateX(-50%);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+}
+
+.combo-price-box {
+  right: 4%;
+  bottom: 9%;
+  min-width: 340px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  gap: 2px 8px;
+  padding: 16px 22px 13px;
+  border-radius: 10px;
+  color: #172b4d;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.combo-price-label {
+  align-self: center;
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.combo-price-box strong {
+  color: #ed1c24;
+  font-size: 26px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.combo-price-box small {
+  grid-column: 2;
+  justify-self: end;
+  color: #0756c7;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.real-gallery {
+  width: calc(100% - 32px);
+  max-width: 1280px;
+  margin: 36px auto 48px;
+}
+
+.real-gallery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.real-gallery-heading h2 {
+  margin: 0;
+  color: #07366d;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.real-gallery-more {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #07366d;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.real-gallery-more:hover {
+  transform: translateY(-2px);
+  background: #0756c7;
+}
+
+.real-gallery-grid {
+  display: grid;
+  grid-template-columns: 2.1fr repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 220px);
+  gap: 16px;
+}
+
+.real-gallery-item {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #e5e7eb;
+  text-decoration: none;
+}
+
+.real-gallery-featured {
+  grid-row: span 2;
+}
+
+.real-gallery-item::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.58));
+  content: "";
+}
+
+.real-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.real-gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.real-gallery-item span {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 700px) {
+  .featured-combo {
+    width: calc(100% - 20px);
+  }
+
+  .real-gallery {
+    width: calc(100% - 20px);
+  }
+
+  .real-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 220px repeat(3, 160px);
+    gap: 10px;
+  }
+
+  .real-gallery-featured {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .real-gallery-item span {
+    right: 9px;
+    bottom: 9px;
+    left: 9px;
+    font-size: 13px;
+  }
+
+  .combo-banner,
+  .combo-banner img {
+    min-height: 330px;
+    height: 330px;
+  }
+
+  .combo-discount {
+    top: 18px;
+    right: 14px;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .combo-name {
+    bottom: 31%;
+    padding: 0 14px;
+    font-size: 22px;
+  }
+
+  .combo-price-box {
+    right: 14px;
+    bottom: 18px;
+    min-width: 280px;
+    padding: 12px 14px 9px;
+  }
+
+  .combo-price-label {
+    font-size: 16px;
+  }
+
+  .combo-price-box strong {
+    font-size: 21px;
+  }
+}

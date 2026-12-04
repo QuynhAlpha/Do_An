@@ -151,6 +151,19 @@
         .submit-btn:hover {
             background-color: #0f766e;
         }
+        .form-success {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            color: #166534;
+            background: #dcfce7;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .form-success:target {
+            display: block;
+        }
 
         .map-section {
             margin-top: 20px;

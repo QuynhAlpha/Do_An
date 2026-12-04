@@ -33,36 +33,6 @@ tourFilterButtons.forEach((button) => {
   });
 });
 
-const tourDialog = document.getElementById('tourQuickView');
-const tourDialogImage = tourDialog.querySelector('.tour-dialog-image');
-const tourDialogRegion = tourDialog.querySelector('.tour-dialog-region');
-const tourDialogTitle = tourDialog.querySelector('.tour-dialog-title');
-const tourDialogDescription = tourDialog.querySelector('.tour-dialog-description');
-const tourDialogPrice = tourDialog.querySelector('.tour-dialog-price');
-const tourDialogLink = tourDialog.querySelector('.tour-dialog-link');
-
-document.querySelectorAll('.tour-quick-view').forEach((button) => {
-  button.addEventListener('click', () => {
-    const card = button.closest('.tour-card');
-    const image = card.querySelector('.tour-img');
-    tourDialogImage.src = image.src;
-    tourDialogImage.alt = image.alt;
-    tourDialogRegion.textContent = card.querySelector('.tour-badge').textContent;
-    tourDialogTitle.textContent = card.querySelector('.tour-title').textContent;
-    tourDialogDescription.textContent = card.querySelector('.tour-description').textContent;
-    tourDialogPrice.textContent = `Giá từ ${card.querySelector('.tour-price strong').textContent}`;
-    tourDialogLink.href = card.querySelector('.tour-details-link').href;
-    tourDialog.showModal();
-  });
-});
-
-tourDialog.querySelector('.tour-dialog-close').addEventListener('click', () => {
-  tourDialog.close();
-});
-tourDialog.addEventListener('click', (event) => {
-  if (event.target === tourDialog) tourDialog.close();
-});
-
 const departureInput = document.getElementById('departure');
 const destinationInput = document.getElementById('destination');
 const departureOptions = [
@@ -207,6 +177,20 @@ function clearDeparture() {
 
 setupAutocomplete(departureInput, departureOptions);
 setupAutocomplete(destinationInput, destinationOptions);
+
+document.querySelector('.clear-btn')?.addEventListener('click', clearDeparture);
+
+document.querySelector('.search-panel[data-service-panel="tour"] .search-btn')?.addEventListener('click', () => {
+  const destination = destinationInput.value.trim().toLowerCase();
+  const cards = Array.from(tourGrid.querySelectorAll('.tour-card'));
+
+  cards.forEach((card) => {
+    card.hidden = Boolean(destination) && !card.textContent.toLowerCase().includes(destination);
+  });
+
+  tourGrid.scrollTo({ left: 0, behavior: 'smooth' });
+  tourGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 const serviceTabs = document.querySelectorAll('.tabs .tab');
 const servicePanels = document.querySelectorAll('.service-panel');

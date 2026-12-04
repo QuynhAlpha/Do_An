@@ -25,7 +25,7 @@
 
     <div class="container">
         <h1>Đăng Ký Đặt Tour</h1>
-        <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký tour! DAQT Travel sẽ liên hệ lại với bạn sớm nhất.');">
+        <form action="#dat-tour-thanh-cong">
             <div class="form-group">
                 <label>Họ và tên:</label>
                 <input type="text" placeholder="Nhập họ và tên của bạn..." required>
@@ -53,6 +53,9 @@
             </div>
             <button type="submit" class="submit-btn">Gửi Đăng Ký Tour</button>
         </form>
+        <p class="form-success" id="dat-tour-thanh-cong" role="status">
+            Cảm ơn bạn đã đăng ký tour! DAQT Travel sẽ liên hệ lại với bạn sớm nhất.
+        </p>
     </div>
 
     <div data-site-footer></div>
