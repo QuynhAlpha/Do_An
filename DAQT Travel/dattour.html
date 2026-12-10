@@ -23,9 +23,17 @@
         </div>
     </header>
 
-    <div class="container">
-        <h1>Đăng Ký Đặt Tour</h1>
-        <form action="#dat-tour-thanh-cong">
+    <section class="booking-banner">
+    <div class="banner-overlay">
+        <h1>Đặt Tour Trực Tuyến</h1>
+        <p>Chọn hành trình yêu thích và để lại thông tin, DAQT Travel sẽ hỗ trợ bạn ngay</p>
+    </div>
+</section>
+
+<div class="container">
+    <h1>Đăng Ký Đặt Tour</h1>
+    <form class="booking-form" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã đăng ký tour! DAQT Travel sẽ liên hệ lại với bạn sớm nhất.');">
+        <div class="form-grid">
             <div class="form-group">
                 <label>Họ và tên:</label>
                 <input type="text" placeholder="Nhập họ và tên của bạn..." required>
@@ -34,7 +42,7 @@
                 <label>Số điện thoại:</label>
                 <input type="tel" placeholder="Nhập số điện thoại liên hệ..." required>
             </div>
-            <div class="form-group">
+            <div class="form-group full-width">
                 <label>Chọn tour muốn đi:</label>
                 <select required>
                     <option value="">-- Lựa chọn tour --</option>
@@ -47,16 +55,14 @@
                     <option value="sapa">Sapa - Đỉnh Fansipan Hùng Vĩ (2.653.000 VNĐ)</option>
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group full-width">
                 <label>Ghi chú thêm:</label>
                 <textarea rows="4" placeholder="Yêu cầu đặc biệt (nếu có)..."></textarea>
             </div>
-            <button type="submit" class="submit-btn">Gửi Đăng Ký Tour</button>
-        </form>
-        <p class="form-success" id="dat-tour-thanh-cong" role="status">
-            Cảm ơn bạn đã đăng ký tour! DAQT Travel sẽ liên hệ lại với bạn sớm nhất.
-        </p>
-    </div>
+        </div>
+        <button type="submit" class="submit-btn">Gửi Đăng Ký Tour</button>
+    </form>
+</div>
 
     <div data-site-footer></div>
 
