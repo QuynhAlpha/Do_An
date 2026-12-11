@@ -56,9 +56,8 @@ function normalizePlace(value) {
   return value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
     .toLowerCase()
+    .replace(/đ/g, 'd')
     .trim();
 }
 
@@ -180,12 +179,11 @@ setupAutocomplete(destinationInput, destinationOptions);
 
 document.querySelector('.clear-btn')?.addEventListener('click', clearDeparture);
 
-document.querySelector('.search-panel .search-btn')?.addEventListener('click', () => {
-  const destination = destinationInput.value.trim().toLowerCase();
-  const cards = Array.from(tourGrid.querySelectorAll('.tour-card'));
+document.querySelector('.search-box .search-btn')?.addEventListener('click', () => {
+  const destination = normalizePlace(destinationInput.value);
 
-  cards.forEach((card) => {
-    card.hidden = Boolean(destination) && !card.textContent.toLowerCase().includes(destination);
+  tourCards.forEach((card) => {
+    card.hidden = Boolean(destination) && !normalizePlace(card.textContent).includes(destination);
   });
 
   tourGrid.scrollTo({ left: 0, behavior: 'smooth' });
